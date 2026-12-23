@@ -30,7 +30,7 @@ input[type=text],input[type=search],textarea,select{border:1px solid #a9a9b2;bor
 #cmpv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:14px;padding:16px;align-items:start}
 .cc{background:#fff;border-radius:10px;overflow:hidden}
 .cc .ih{padding:8px 12px;border-bottom:1px solid #dedee4;flex-wrap:wrap}
-.cc .ih b{margin-inline-end:auto}
+.cc .ih b{flex:1 0 100%;overflow-wrap:anywhere}
 .cc .bd{padding:40px 60px;width:800px}
 .cc .bd div{white-space:pre-wrap;overflow-wrap:anywhere}
 .logo{display:grid;place-items:center;min-height:90px;border-radius:8px;border:1px solid #d3d3d9;padding:10px}
@@ -114,6 +114,20 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#b35f00;margin:0;flex:n
 #pf button[aria-pressed=true]{border-color:#f7931e}
 #pf .on{background:#fff;font-weight:600}
 #pf small{display:block;color:#55555c}
+#cbar{background:#121215;color:#f4f1ea;padding:9px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cbar button:not(.main){background:#2c2c31;color:#f4f1ea}
+#cbar button:not(.main):hover{background:#3b3b42}
+#cbar .main{margin-inline-start:auto}
+.cmpb{padding:3px 10px;font-size:14px;white-space:nowrap}
+.cmpb[aria-pressed=true]{background:#121215;color:#fff}
+.cbtn{padding:4px 11px}
+.ih .link{white-space:nowrap}
+#view.cols2 .ih{flex-wrap:wrap}
+.pane{border:0}
+dialog .seg{background:#ececef;margin:10px 0}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pf label{display:grid;gap:4px;font-weight:600}.pf input,.pf select{width:100%}
+#vend{max-width:215px}
 #tray{background:#fff;border-top:3px solid #f7931e;padding:11px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #tray b{margin-inline-end:auto}
 dialog{border:0;border-radius:14px;padding:24px;width:min(780px,94vw);max-height:92vh;overflow:auto;color:inherit}
@@ -153,11 +167,11 @@ td select{max-width:170px}
  <div class="foot"><button id="inst" class="main" hidden>התקנה כתוכנה במחשב</button><button id="biz">הפרטים שלי ללוח</button><button id="dec">פענוח בחירת לקוח</button><button id="exp">גיבוי לקובץ</button><button id="imp">שחזור מגיבוי</button><button id="pick">הוספת קובצי גופן</button><span class="credit">נבנה בקלוד ע״י מכון סוף פסוק</span></div>
 </aside>
 <div class="top">
- <div class="line"><div class="seg" id="vw"><button data-v="list">רשימה</button><button data-v="two">שני טורים</button><button data-v="page">על העמוד</button><button data-v="cmp">השוואה</button></div><input type="search" id="q" placeholder="חיפוש גופן, גם בעברית" aria-label="חיפוש גופן"><label class="line"><input type="checkbox" id="heb"><span id="hebT"></span></label><select id="marks" aria-label="סינון לפי ניקוד וטעמים"><option value="">כל הגופנים</option><option value="nik">עם ניקוד</option><option value="tam">עם ניקוד וטעמים</option></select><span id="count" role="status"></span><button id="help" style="margin-inline-start:auto">איך זה עובד?</button></div>
+ <div class="line"><div class="seg" id="vw"><button data-v="list">רשימה</button><button data-v="two">שני טורים</button><button data-v="page">על העמוד</button><button data-v="cmp">השוואה</button></div><input type="search" id="q" placeholder="חיפוש גופן, גם בעברית" aria-label="חיפוש גופן"><label class="line"><input type="checkbox" id="heb"><span id="hebT"></span></label><select id="marks" aria-label="סינון לפי ניקוד וטעמים"><option value="">כל הגופנים</option><option value="nik">עם ניקוד</option><option value="tam">עם ניקוד וטעמים</option></select><select id="vend" aria-label="סינון לפי חברה"></select><span id="count" role="status"></span><button id="help" style="margin-inline-start:auto">איך זה עובד?</button></div>
  <div class="line fam" id="fam"></div>
 </div>
 <div id="view"></div>
-<div id="tray"><b id="tn"></b><button id="tall">סימון כל המוצגים</button><button id="tclr">ניקוי הסימון</button><button id="tfam">שמירה כמשפחה</button><button class="main" id="tbrd">הכנת לוח ללקוח</button></div>
+<div id="bot"><div id="cbar" hidden></div><div id="tray"><b id="tn"></b><button id="tall">סימון כל המוצגים</button><button id="tclr">ניקוי הסימון</button><button id="tfam">שמירה כמשפחה</button><button class="main" id="tbrd">הכנת לוח ללקוח</button></div></div>
 </div>
 <dialog id="dlg"></dialog>
 <input type="file" id="ff" multiple accept=".ttf,.otf,.ttc" hidden><input type="file" id="fi" accept=".json" hidden><input type="file" id="ffam" accept=".json" hidden><input type="file" id="fbg" accept="image/*" hidden><input type="file" id="flogo" accept="image/*" hidden>
@@ -201,6 +215,49 @@ function names(buf){const{v,T}=sfnt(buf),b=T.name,out={};if(!b)return out;const 
     if(pl!==3||![1,2,16,17].includes(id)||(out[id]&&lang!==0x409))continue;let s='';for(let j=0;j<len;j+=2)s+=String.fromCharCode(v.getUint16(o+j));out[id]=s}
   return{family:out[16]||out[1],style:out[17]||out[2]||'Regular'}}
 
+// [maker, other details] as written inside the font file
+function maker(buf){const{v,T}=sfnt(buf),b=T.name,N={};if(b){const n=v.getUint16(b+2),so=b+v.getUint16(b+4);
+  for(let i=0;i<n;i++){const r=b+6+i*12,id=v.getUint16(r+6),len=v.getUint16(r+8),o=so+v.getUint16(r+10);if(v.getUint16(r)!==3||![0,7,8,9,11,12].includes(id)||N[id]&&v.getUint16(r+4)!==0x409)continue;let s='';for(let j=0;j+1<len&&j<400&&o+j+1<v.byteLength;j+=2)s+=String.fromCharCode(v.getUint16(o+j));N[id]=s.trim()}}
+  let id='';if(T['OS/2'])for(let j=0;j<4;j++)id+=String.fromCharCode(v.getUint8(T['OS/2']+58+j));
+  return[N[8]||'',[N[0],N[9],N[7],N[11],N[12],'['+id.trim()+']'].filter(Boolean).join(' | ')]}
+// [vendor, details inside the file, font name]
+const VEND=[
+['בית אלף',/beit ?alef|בית[ -]אלף/i,/^BAW?[ _]/],
+['עלי פריד (EFT)',/eli ?fried/i,/^[EP]FT[_ ]/i],
+['פונטימונים',/fontimonim/i,/ FM$/],
+['אאא (AlefAlefAlef)',/alefalefalef/i,/ AAA$/],
+['הפונטיה',/hafontia/i],
+['הפונטון',/hafonton/i],
+['הגילדה',/ha-?gilda/i],
+['פונטף',/fontef|iontef/i],
+['מאסטרפונט',/master ?font/i,/[a-z]MF$/],
+['גוטמן',/guttman/i,/^guttman/i],
+['פונטביט',/font ?bit|פונטביט|\[FBit\]/i,/^(AB ?)?Fb(?=[ A-Z])/],
+['בן נתן / עוקץ (BN)',/ben nathan|oketz/i,/^BN /],
+['מאיר סדן',/meir sadan/i],
+['דניאל לוי',/daniel ?levy/i,/^D[GL]L? /],
+['מנדלסון',/mendelson/i],
+['ברק פלורסהיים',/flo(e)?rsheim/i],
+['ברק קינד',/barak kind/i],
+['נווה שגב',/nave segev/i],
+['אור בינשטוק',/or binshtok/i],
+['איתי סדובסקי',/itay sadowsky/i],
+['יורם גנת',/yoram gnat/i],
+['פלרון',/pal-?ron/i],
+['Fontomania',/fontomania/i],
+['ליה',/(?!)/,/^Lia(?=$|[ A-Z])/],
+['מיקרוסופט',/microsoft/i,/^(aharoni|david|frankruehl|gisha|levenim mt|miriam|miriam fixed|narkisim|rod)( transparent)?$/i],
+['אדובי',/adobe/i],
+['גוגל',/google/i]];
+// a font built on top of a Monotype one says so in its details: that is not its maker
+function vendOf(n,[m,d]){const h=VEND.find(v=>v[1].test(m))||VEND.find(v=>v[1].test(d))||VEND.find(v=>v[2]&&v[2].test(n));if(h)return h[0];
+  return/monotype/i.test(m)?'Monotype':m.length>2&&m.length<45&&!/fontlab|fontographer|fontforge|your company|unknown|https?:/i.test(m)?m:''}
+const vsort=(a,b)=>b[1].length-a[1].length;
+function vendors(L){const M=new Map();for(const f of L)if(f.vend){if(!M.has(f.vend))M.set(f.vend,[]);M.get(f.vend).push(f.name)}return[...M].filter(x=>x[1].length>1).sort(vsort)}
+let vendSel='';
+function vends(){const L=F.filter(f=>!P.heb||isLang(f)),V=vendors(L);if(vendSel&&vendSel!=='?'&&!V.some(x=>x[0]===vendSel))vendSel='';
+  $('vend').replaceChildren(el('option',{value:''},'כל החברות'),...V.map(([n,l])=>el('option',{value:n},n+' ('+l.length+')')),el('option',{value:'?'},'חברה לא ידועה ('+L.filter(f=>!f.vend).length+')'));$('vend').value=vendSel}
+
 /* ---------- coverage cache ---------- */
 const DB=new Promise(r=>{try{const q=indexedDB.open('sofpasuk-fonts',1);q.onupgradeneeded=()=>q.result.createObjectStore('cov');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 async function dbAll(){const d=await DB;if(!d)return new Map();return new Promise(r=>{const s=d.transaction('cov').objectStore('cov'),k=s.getAllKeys(),v=s.getAll();v.onsuccess=()=>r(new Map(k.result.map((x,i)=>[x,v.result[i]])));v.onerror=()=>r(new Map())})}
@@ -233,13 +290,13 @@ async function start(auto){
 async function addFiles(files){const L=[];let bad=0;for(const f of files)try{const n=names(await f.arrayBuffer());L.push({family:n.family||f.name,style:n.style||'Regular',blob:async()=>f})}catch(e){bad++}
   addFaces(L);if(L.length)open_();if(bad)say('קבצים שלא נקראו: '+bad,'ייתכן שהם פגומים או שאינם קובצי גופן.')}
 let scanning=0;
-async function open_(){$('start').hidden=true;$('app').hidden=false;P.sel=P.sel.filter(n=>byName.has(n));sync();
-  const run=++scanning,C=await dbAll(),todo=F.filter(f=>{if(!f.cov){const c=C.get(near(f,400).ps);if(c)f.cov=c}return!f.cov});
-  let done=0;$('view').replaceChildren(el('div',{className:'none'},'בודק באילו גופנים יש עברית. זה קורה רק בפעם הראשונה.'));
+async function open_(){$('start').hidden=true;$('app').hidden=false;P.sel=P.sel.filter(n=>byName.has(n));P.cmp=P.cmp.filter(n=>byName.has(n));sync();
+  const run=++scanning,C=await dbAll(),todo=F.filter(f=>{if(!f.cov){const c=C.get(near(f,400).ps);if(c)f.cov=c}if(f.vend==null){const m=C.get('m:'+near(f,400).ps);if(m)f.vend=vendOf(f.name,m)}return!f.cov||f.vend==null});
+  let done=0;$('view').replaceChildren(el('div',{className:'none'},'קורא מהגופנים אם יש בהם עברית ומי החברה. זה קורה רק בפעם הראשונה.'));
   await Promise.all(Array.from({length:6},async()=>{while(todo.length&&run===scanning){const f=todo.shift(),x=near(f,400);
-    try{f.cov=cover(await(await x.blob()).arrayBuffer());if(x.ps)dbPut(x.ps,f.cov)}catch(e){f.cov=[]}
+    try{const b=await(await x.blob()).arrayBuffer();if(!f.cov){f.cov=cover(b);if(x.ps)dbPut(x.ps,f.cov)}let m=['',''];try{m=maker(b)}catch(e){}f.vend=vendOf(f.name,m);if(x.ps)dbPut('m:'+x.ps,m)}catch(e){f.cov=f.cov||[];f.vend=f.vend||''}
     if(++done%10===0)$('count').textContent='בודק גופנים: נשארו '+todo.length}}));
-  if(run===scanning)draw()}
+  if(run===scanning){vends();draw()}}
 
 /* ---------- search, incl. Hebrew spelling of Latin names ---------- */
 const HL={ב:'b',ג:'g',ד:'d',ה:'h',ז:'z',ח:'h',ט:'t',כ:'k',ך:'k',ל:'l',מ:'m',ם:'m',נ:'n',ן:'n',ס:'s',פ:'f',ף:'f',צ:'z',ץ:'z',ק:'k',ר:'r',ש:'s',ת:'t'};
@@ -273,37 +330,51 @@ function fams(){const B=(v,t)=>el('button',{onclick(){famSel=v;fams();draw()},'a
   if(Object.keys(P.fams).length)$('fam').append(A('שמירת משפחות לקובץ',()=>dl(new Blob([JSON.stringify({app:'sofpasuk-families',fams:P.fams})],{type:'application/json'}),'משפחות גופנים.json')));
   $('fam').append(A('טעינת משפחות מקובץ',()=>$('ffam').click()))}
 // create or edit a family: name, search, live previews
-const KNOWN=[['פרנקריהל',/frank|frnew/i],['נרקיס',/narkis/i],['דוד',/david/i],['וילנא',/viln/i],['רש״י',/(^|[^k])rashi/i],['הדסה',/hadas/i],['מרים',/mir[iy]am/i],['אהרוני',/aharoni/i],['סת״ם',/stam(?!p)/i],['קורן',/koren/i],['דרוגולין',/dro?u?golin|drugulin/i],['חצבי',/hatzvi/i],['קרן',/keren/i],['אריאל',/^arial/i],['כתב יד',/ksav ?yad|ktav ?yad|handwrit/i]];
+const KNOWN=[['פרנקריהל',/frank(?!furt|nat|lin)|frnew/i],['פרנקנתן',/franknat/i],['פרנקפורט',/frankfurt/i],['נרקיס',/narkis/i],['דוד',/david/i],['וילנא',/[vw]iln/i],['רש״י',/(^|[^k])rashi/i],['הדסה',/hadas(?!h)/i],['מרים',/mir[iy]am/i],['אהרוני',/aharoni/i],['סת״ם',/(?<!narki)stam(?!p)/i],['קורן',/koren/i],['דרוגולין',/dro?u?golin|drugulin/i],['חצבי',/hatzvi/i],['קרן',/keren/i],['אריאל',/^arial/i],['כתב יד',/ksav ?yad|ktav ?yad|handwrit/i]];
 function autoFam(){
   const heb=F.filter(isHeb),used=new Set(),G=[];
   for(const[n,re]of KNOWN){const L=heb.filter(f=>re.test(f.name)).map(f=>f.name);L.forEach(x=>used.add(x));if(L.length>1)G.push({n,L,on:true})}
   const pre=/^(ab|ba|baw|fb|pft|mft|mf|ot|oh|os|nbm|opr|tm|oz|o\d|aaa|guttman|adobe|microsoft|ms)$/i,M=new Map();
   for(const f of heb)if(!used.has(f.name)){const w=f.name.replace(/[\u200e\u200f•]/g,' ').split(/[\s_\-]+/).filter(x=>x&&!pre.test(x))[0];if(!w||w.length<4||/^\d/.test(w))continue;const k=w.toLowerCase();if(!M.has(k))M.set(k,{n:w,L:[],on:false});M.get(k).L.push(f.name)}
   const more=[...M.values()].filter(g=>g.L.length>=3).sort((a,b)=>b.L.length-a.L.length);
-  const row=g=>{const i=el('input',{type:'text',value:g.n,'aria-label':'שם המשפחה',oninput(){g.n=i.value}});return el('div',{className:'sg'},el('div',{className:'line'},el('input',{type:'checkbox',checked:g.on,'aria-label':'יצירת '+g.n,onchange(e){g.on=e.target.checked}}),i,g.L.length+' גופנים',P.fams[g.n]?el('span',{className:'warn'},'כבר קיימת, הגופנים יתווספו לה'):''),el('details',{},el('summary',{},'אילו גופנים?'),el('p',{dir:'ltr'},g.L.join(', '))))};
-  if(!G.length&&!more.length)return say('אין הצעות','לא נמצאו קבוצות של גופנים עם שמות דומים.');
-  show(el('h2',{},'הצעת משפחות'),el('p',{},'הקיבוץ הוא לפי שם הגופן ולא לפי הצורה שלו. אפשר לשנות שמות, ולערוך כל משפחה אחר כך.'),el('div',{className:'scroll'},...G.map(row),...(more.length?[el('div',{className:'sg'},el('b',{},'סדרות נוספות לפי שם')),...more.map(row)]:[])),
-    el('div',{className:'end'},el('button',{className:'main',id:'afok',onclick(){let c=0;for(const g of[...G,...more])if(g.on&&g.n.trim()){const k=g.n.trim();P.fams[k]=[...new Set([...(P.fams[k]||[]),...g.L])];c++}save();dlg.close();fams();draw();if(c)say('המשפחות נוצרו','נוספו או עודכנו '+c+' משפחות.')}},'יצירת המסומנות'),closeB('ביטול')))}
-function famDlg(old,start,cmp){
+  const V=vendors(heb).map(([n,L])=>({n,L,on:false})),tot=()=>{ok.textContent='יצירת המסומנות ('+[...G,...V,...more].filter(g=>g.on).length+')'},ok=el('button',{className:'main',id:'afok'});
+  const row=g=>{const i=el('input',{type:'text',value:g.n,'aria-label':'שם המשפחה',oninput(){g.n=i.value}});return el('div',{className:'sg'},el('div',{className:'line'},el('input',{type:'checkbox',checked:g.on,'aria-label':'יצירת '+g.n,onchange(e){g.on=e.target.checked;tot()}}),i,g.L.length+' גופנים',P.fams[g.n]?el('span',{className:'warn'},'כבר קיימת, הגופנים יתווספו לה'):''),el('details',{},el('summary',{},'אילו גופנים?'),el('p',{dir:'ltr'},g.L.join(', '))))};
+  if(!G.length&&!more.length&&!V.length)return say('אין הצעות','לא נמצאו קבוצות של גופנים עם שמות דומים.');
+  ok.onclick=()=>{let c=0;for(const g of[...G,...V,...more])if(g.on&&g.n.trim()){const k=g.n.trim();P.fams[k]=[...new Set([...(P.fams[k]||[]),...g.L])];c++}save();dlg.close();fams();draw();if(c)say('המשפחות נוצרו','נוספו או עודכנו '+c+' משפחות.')};
+  const T=[['kind','לפי סוג אות',G,'הקיבוץ הוא לפי שם הגופן ולא לפי הצורה שלו.'],['vend','לפי חברה',V,'החברה נקראת מתוך קובץ הגופן, ואם לא כתוב שם, לפי שם הגופן. בגופן שעבר שינוי הפרטים יכולים להיות לא מדויקים.'],['more','סדרות נוספות',more,'שמות שמתחילים באותה מילה.']];
+  const note=el('p'),box=el('div',{className:'scroll'}),bar=el('div',{className:'seg',id:'aft'}),tab=k=>{for(const b of bar.children)b.setAttribute('aria-pressed',b.dataset.v===k);const t=T.find(x=>x[0]===k);note.textContent=t[3]+' אפשר לשנות שמות, ולערוך כל משפחה אחר כך.';box.replaceChildren(...(t[2].length?t[2].map(row):[el('div',{className:'none'},'לא נמצאו קבוצות כאלה.')]));box.scrollTop=0};
+  bar.append(...T.map(t=>el('button',{'data-v':t[0],onclick(){tab(t[0])}},t[1]+' ('+t[2].length+')')));tab('kind');tot();
+  show(el('h2',{},'הצעת משפחות'),bar,note,box,el('div',{className:'end'},ok,closeB('ביטול')))}
+function groupSel(on){const O=(v,t)=>el('option',{value:v},t),G=(l,k)=>k.length?[el('optgroup',{label:l},...k)]:[];
+  const s=el('select',{id:'pgrp',onchange(){on(s.value)}},O('','כל הגופנים'),O('fav','מועדפים ('+P.fav.length+')'),O('sel','מסומנים ללקוח ('+P.sel.length+')'),...G('משפחות',Object.keys(P.fams).map(k=>O('f:'+k,k+' ('+P.fams[k].length+')'))),...G('חברות',vendors(F.filter(f=>!P.heb||isLang(f))).map(([n,l])=>O('v:'+n,n+' ('+l.length+')'))));return s}
+function inGroup(v){if(!v)return()=>true;if(v.startsWith('v:'))return f=>f.vend===v.slice(2);const S=new Set(v==='fav'?P.fav:v==='sel'?P.sel:P.fams[v.slice(2)]||[]);return f=>S.has(f.name)}
+function famDlg(old,start,cmp,slot){const one=slot!=null;let grp=()=>true;
   const S=new Set(old?P.fams[old]:(start||[]).filter(n=>byName.has(n))),nm=el('input',{type:'text',value:old||'',placeholder:'למשל: פרנקריהל'}),q=el('input',{type:'text',placeholder:'אפשר גם בעברית'}),box=el('div',{className:'scroll pk'}),n=el('b');
   let only=false,vis=[],o2,tm;const cnt=()=>{n.textContent='נבחרו '+S.size+' גופנים'};
-  const list=()=>{cnt();o2&&o2.disconnect();const s=q.value.trim().toLowerCase();vis=F.filter(f=>(only?S.has(f.name):(!P.heb||isLang(f)||S.has(f.name)))&&match(f,s));
+  const list=()=>{cnt();o2&&o2.disconnect();const s=q.value.trim().toLowerCase();vis=F.filter(f=>(only?S.has(f.name):(!P.heb||isLang(f)||S.has(f.name)))&&grp(f)&&(!one||!P.cmp.includes(f.name))&&match(f,s));
     o2=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){o2.unobserve(e.target);const x=faceOf(e.target._f);load(x).then(()=>e.target.lastChild.style.fontFamily=x.css+',Arial')}},{root:box,rootMargin:'200px'});
-    box.replaceChildren(...vis.map(f=>{const c=el('input',{type:'checkbox',checked:S.has(f.name),onchange(){c.checked?S.add(f.name):S.delete(f.name);cnt()}}),r=el('label',{className:'pick'},c,el('bdi',{},f.name),el('span',{},(cur().t.trim()||SAMPLE.title).slice(0,40)));r._f=f;o2.observe(r);return r}));
+    box.replaceChildren(...vis.map(f=>{const c=el('input',{type:'checkbox',checked:S.has(f.name),onchange(){if(one){P.cmp[slot]=f.name;save();dlg.close();return draw()}c.checked?S.add(f.name):S.delete(f.name);cnt()}}),r=el('label',{className:'pick'},c,el('bdi',{},f.name),el('span',{},(cur().t.trim()||SAMPLE.title).slice(0,40)));r._f=f;o2.observe(r);return r}));
     if(!vis.length)box.append(el('div',{className:'none'},'אין גופנים להצגה.'))};
   const ob=el('button',{className:'link',onclick(){only=!only;ob.textContent=only?'הצגת כל הגופנים':'הצגת הנבחרים בלבד';list()}},'הצגת הנבחרים בלבד'),err=el('span',{className:'warn',hidden:true});
   const ok=()=>{if(cmp){if(!S.size||S.size>4){err.hidden=false;err.textContent=S.size?'אפשר להשוות עד 4 גופנים':'צריך לסמן לפחות גופן אחד';return}P.cmp=[...S];save();dlg.close();draw();return}const k=nm.value.trim(),bad=!k?'צריך לכתוב שם למשפחה':!S.size?'צריך לסמן לפחות גופן אחד':k!==old&&P.fams[k]?'כבר יש משפחה בשם הזה':'';err.hidden=!bad;err.textContent=bad;if(bad)return;
     const N={};for(const x in P.fams)N[x===old?k:x]=x===old?[...S]:P.fams[x];N[k]=[...S];P.fams=N;famSel='f:'+k;$('q').value='';save();dlg.close();fams();draw()};
   q.oninput=()=>{clearTimeout(tm);tm=setTimeout(list,150)};nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();q.focus()}};
-  show(el('h2',{},cmp?'גופנים להשוואה (עד 4)':old?'עריכת משפחה':'משפחה חדשה'),el('div',{className:'two'},cmp?'':el('label',{},'שם המשפחה',nm),el('label',{},'חיפוש גופנים להוספה',q)),el('div',{className:'line'},n,el('button',{className:'link',hidden:!!cmp,onclick(){for(const f of vis)S.add(f.name);list()}},'סימון כל מה שמוצג'),ob),box,el('div',{className:'end'},el('button',{className:'main',id:'fok',onclick:ok},cmp?'השוואה':'שמירת המשפחה'),closeB('ביטול'),err));list();(cmp?q:nm).focus()}
+  show(el('h2',{},one?(P.cmp[slot]?'במה להחליף את '+P.cmp[slot]+'?':'איזה גופן להוסיף?'):cmp?'גופנים להשוואה (עד 4)':old?'עריכת משפחה':'משפחה חדשה'),cmp?'':el('label',{className:'fl',style:'margin-bottom:12px'},'שם המשפחה',nm),el('div',{className:'pf'},el('label',{},'חיפוש גופן',q),el('label',{},'מתוך',groupSel(v=>{grp=inGroup(v);list()}))),one?el('p',{},'לחיצה על גופן בוחרת אותו מיד.'):el('div',{className:'line'},n,el('button',{className:'link',hidden:!!cmp,onclick(){for(const f of vis)S.add(f.name);list()}},'סימון כל מה שמוצג'),ob),box,el('div',{className:'end'},el('button',{className:'main',id:'fok',hidden:one,onclick:ok},cmp?'השוואה':'שמירת המשפחה'),closeB('ביטול'),err));list();(cmp?q:nm).focus()}
 // add one font to families
 function addTo(f){const K=Object.keys(P.fams);if(!K.length)return famDlg(null,[f.name]);
   show(el('h2',{},'לאילו משפחות לשייך?'),el('p',{},el('bdi',{},f.name)),...K.map(k=>{const c=el('input',{type:'checkbox',checked:P.fams[k].includes(f.name),onchange(){P.fams[k]=c.checked?[...P.fams[k],f.name]:P.fams[k].filter(x=>x!==f.name);save();fams()}});return el('p',{},el('label',{className:'line'},c,k))}),
     el('div',{className:'end'},el('button',{className:'main',onclick(){dlg.close();if(famSel.startsWith('f:'))draw()}},'סיום'),el('button',{onclick(){famDlg(null,[f.name])}},'+ משפחה חדשה')))}
+// comparison basket
+const inCmp=f=>P.cmp.includes(f.name);
+function togCmp(f){if(inCmp(f))P.cmp=P.cmp.filter(x=>x!==f.name);else if(P.cmp.length<4)P.cmp=[...P.cmp,f.name];else return say('כבר נבחרו 4 גופנים','אפשר להשוות עד 4 גופנים. הסר אחד מהם בפס השחור שלמטה, ואז הוסף את הגופן הזה.');save();cbar()}
+function cmpBtn(f){const b=el('button',{className:'cmpb',onclick(){togCmp(f)}});b._f=f;cmpSt(b);return b}
+function cmpSt(b){const o=inCmp(b._f);b.textContent=o?'בהשוואה ✓':'+ להשוואה';b.setAttribute('aria-pressed',o)}
+function cbar(){for(const b of document.querySelectorAll('#view .cmpb'))cmpSt(b);const L=P.cmp.map(n=>byName.get(n)).filter(Boolean),B=$('cbar');B.hidden=!L.length||P.view==='cmp';
+  B.replaceChildren('להשוואה '+L.length+' מתוך 4:',...L.map(f=>el('button',{title:'הסרה מההשוואה','aria-label':'הסרה מההשוואה: '+f.name,onclick(){togCmp(f)}},el('bdi',{},f.name),' ✕')),el('button',{className:'main',id:'cgo',disabled:L.length<2,onclick(){P.view='cmp';save();sync();draw()}},L.length<2?'בחר עוד גופן':'השוואה'),el('button',{onclick(){P.cmp=[];save();cbar()}},'ניקוי'))}
 let io;
-function draw(){
+function draw(){cbar();vends();
   const q=$('q').value.trim().toLowerCase(),only=famSel==='fav'?P.fav:famSel==='sel'?P.sel:famSel.startsWith('f:')?P.fams[famSel.slice(2)]||[]:null,set=only&&new Set(only);
-  shown=F.filter(f=>(!P.heb||isLang(f))&&mk_(f)&&(!set||set.has(f.name))&&match(f,q));
+  shown=F.filter(f=>(!P.heb||isLang(f))&&mk_(f)&&(!vendSel||(f.vend||'?')===vendSel)&&(!set||set.has(f.name))&&match(f,q));
   $('count').textContent=shown.length+' מתוך '+F.length+' גופנים';
   if(io)io.disconnect();const V=$('view');V.replaceChildren();V.className=P.view==='two'?'cols2':'';
   if(P.view==='page')return drawPage(V);
@@ -319,23 +390,28 @@ function draw(){
     cb.onchange=()=>{P.sel=cb.checked?[...P.sel,f.name]:P.sel.filter(x=>x!==f.name);row.classList.toggle('sel',cb.checked);save();tray();fams()};
     const h=el('div',{className:'ih'},el('label',{},cb,el('bdi',{},f.name)),st);
     if(f.faces.length>1)h.append(faceSel(f,faceOf(f).style,v=>{P.face[f.name]=v;save();row._show()}));
-    h.append(el('button',{className:'link',onclick(e){copy(f.name,e.target)}},'העתקת השם'),el('button',{className:'link',onclick(){addTo(f)}},'+ למשפחה'),w);
+    h.append(cmpBtn(f),el('button',{className:'link',onclick(e){copy(f.name,e.target)}},'העתקת השם'),el('button',{className:'link',onclick(){addTo(f)}},'+ למשפחה'),w);
     row._upd=()=>{style(sm,cur(),row._on?faceOf(f):null);const m=missing(f,cur().t);w.hidden=!m.length&&!faceOf(f).bad;w.textContent=faceOf(f).bad?'הגופן לא נטען':'חסרים תווים: '+m.slice(0,6).map(c=>/\p{M}/u.test(c)?'◌'+c:c).join(' ')+(m.length>6?' ועוד':'')};
     row._show=()=>{load(faceOf(f)).then(()=>{row._on=true;row._upd()})};
     row.append(h,sm);row._upd();io.observe(row);fr.append(row)}
   V.append(fr)}
 function faceSel(f,v,cb){const s=el('select',{'aria-label':'משקל'});for(const x of f.faces)s.append(el('option',{value:x.style},x.style));s.value=v;s.onchange=()=>cb(s.value);return s}
+// next / previous font for one column, inside what the filters above show
+function cmpStep(i,d){const at=F.indexOf(byName.get(P.cmp[i])),S=new Set(shown);for(let j=at+d;j>=0&&j<F.length;j+=d)if(S.has(F[j])&&!inCmp(F[j])){P.cmp[i]=F[j].name;save();draw();document.querySelector('[data-st="'+i+d+'"]').focus();return}
+  say('אין עוד גופנים בכיוון הזה','החצים עוברים על הגופנים שמתאימים לחיפוש ולסינון שלמעלה.')}
 function drawCmp(V){
-  if(!P.cmp.some(n=>byName.has(n)))P.cmp=P.sel.slice(0,3);
+  P.cmp=P.cmp.filter(n=>byName.has(n));if(!P.cmp.length)P.cmp=P.sel.slice(0,3);
   const L=P.cmp.map(n=>byName.get(n)).filter(Boolean),pickB=()=>el('button',{className:'main',id:'cpick',onclick(){famDlg(null,P.cmp,true)}},'בחירת גופנים להשוואה');
-  if(!L.length)return V.append(el('div',{className:'none'},'כאן רואים עד 4 גופנים זה לצד זה, על כל הטקסט.',el('br'),el('br'),pickB()));
+  if(!L.length)return V.append(el('div',{className:'none'},'כאן רואים עד 4 גופנים זה לצד זה, על כל הטקסט. אפשר ללחוץ "+ להשוואה" ליד גופנים ברשימה, או לבחור כאן.',el('br'),el('br'),pickB()));
   const box=el('div',{id:'cmpv'}),cols=[];
   for(const f of L){const bd=el('div',{className:'bd'}),h=el('div',{className:'ih'},el('b',{},el('bdi',{},f.name)));
     if(f.faces.length>1)h.append(faceSel(f,P.face[f.name]||near(f,400).style,v=>{P.face[f.name]=v;save();pageUpd()}));
+    const ix=L.indexOf(f),ar=(d,t,l)=>el('button',{className:'cbtn',title:l,'aria-label':l,'data-st':''+ix+d,onclick(){cmpStep(ix,d)}},t);
+    h.append(ar(-1,'→','הגופן הקודם'),ar(1,'←','הגופן הבא'),el('button',{className:'cbtn rep',onclick(){famDlg(null,[],true,ix)}},'החלפה'));
     const s=el('button',{className:'link',onclick(){P.sel=P.sel.includes(f.name)?P.sel.filter(x=>x!==f.name):[...P.sel,f.name];save();tray();fams();pageUpd()}});
     h.append(s,el('button',{className:'link',onclick(){P.cmp=P.cmp.filter(x=>x!==f.name);if(!P.cmp.length)P.cmp=[];save();L.length>1?draw():(P.view='list',save(),sync(),draw())}},'הסרה'));
     const c=el('div',{className:'cc'},h,bd);box.append(c);cols.push({f,bd,c,s})}
-  V.append(el('div',{style:'padding:14px 16px 0'},pickB()),box);
+  V.append(el('div',{className:'line',style:'padding:14px 16px 0'},pickB(),L.length<4?el('button',{id:'cadd',style:'background:#fff',onclick(){famDlg(null,[],true,P.cmp.length)}},'+ הוספת גופן'):'','החצים עוברים לגופן הקודם או הבא, לפי החיפוש והסינון שלמעלה.'),box);
   pageUpd=()=>{for(const{f,bd,c,s}of cols){s.textContent=P.sel.includes(f.name)?'סומן ללקוח ✓':'סימון ללקוח';bd.style.background=P.bg;bd.style.zoom=c.clientWidth/800;bd.replaceChildren(...P.parts.map((p,i)=>{const x=P.face[f.name]?faceOf(f):near(f,p.d==='title'?700:400),d=el('div');load(x);style(d,p,x);if(i<P.parts.length-1)d.style.marginBottom=p.gap+'px';return d}))}};
   pageUpd();new ResizeObserver(()=>{for(const{bd,c}of cols)bd.style.zoom=c.clientWidth/800}).observe(box)}
 function pf(p){return byName.get(p.font)||shown[0]||F[0]}
@@ -360,7 +436,7 @@ function drawPage(V){
       info.append(el('button',{'aria-pressed':p===c,onclick(){P.cur=p.id;save();sync();pageUpd()}},el('small',{},pn(p)),el('bdi',{},pf(p).name)))});
     if(f.faces.length>1)info.append(faceSel(f,pface(c).style,v=>{c.face=v;c.font=f.name;save();pageUpd()}));
     const o=P.fav.includes(f.name),s=P.sel.includes(f.name),tg=(a,on)=>on?a.filter(x=>x!==f.name):[...a,f.name],L=(t,fn)=>el('button',{className:'link',onclick:fn},t);
-    info.append(el('button',{className:'star','aria-pressed':o,'aria-label':'מועדף',onclick(){P.fav=tg(P.fav,o);save();fams();pageUpd()}},o?'★':'☆'),L(s?'סומן ללקוח ✓':'סימון ללקוח',()=>{P.sel=tg(P.sel,s);save();tray();fams();pageUpd()}),L('+ למשפחה',()=>addTo(f)),L('העתקת השם',e=>copy(f.name,e.target)),L('אותו גופן לכל החלקים',()=>{for(const p of P.parts){p.font=f.name;delete p.face}save();pageUpd()}));
+    info.append(el('button',{className:'star','aria-pressed':o,'aria-label':'מועדף',onclick(){P.fav=tg(P.fav,o);save();fams();pageUpd()}},o?'★':'☆'),L(s?'סומן ללקוח ✓':'סימון ללקוח',()=>{P.sel=tg(P.sel,s);save();tray();fams();pageUpd()}),cmpBtn(f),L('+ למשפחה',()=>addTo(f)),L('העתקת השם',e=>copy(f.name,e.target)),L('אותו גופן לכל החלקים',()=>{for(const p of P.parts){p.font=f.name;delete p.face}save();pageUpd()}));
     const m=missing(f,c.t);if(m.length)info.append(el('span',{className:'warn'},'חסרים תווים: '+m.slice(0,6).join(' ')));
     for(const[n,b]of bt)b.setAttribute('aria-pressed',n===f.name);bt.get(f.name)?.scrollIntoView({block:'nearest'})};
   V.append(el('div',{id:'pg'},N,el('div',{id:'stage'},info,bar,paper)));pageUpd()}
@@ -505,12 +581,12 @@ document.querySelector('aside').addEventListener('click',e=>{const b=e.target.cl
 $('ffam').onchange=async e=>{const f=e.target.files[0];e.target.value='';let d;try{d=JSON.parse(await f.text());if(!d.fams||!/^sofpasuk/.test(d.app))throw 0}catch(x){return say('הקובץ לא נטען','זה לא קובץ משפחות של לוח הגופנים.')}
   let miss=0;for(const k in d.fams){P.fams[k]=[...new Set([...(P.fams[k]||[]),...d.fams[k]])];miss+=d.fams[k].filter(n=>!byName.has(n)).length}save();fams();draw();say('המשפחות נטענו','נטענו '+Object.keys(d.fams).length+' משפחות.'+(miss?' מספר הגופנים שלא מותקנים במחשב הזה, ולכן לא יוצגו: '+miss+'.':''))};
 $('fbg').onchange=async e=>{const f=e.target.files[0];e.target.value='';try{const r=await shrink(f,1600,'image/jpeg');bgImg={url:r.url,w:r.w,h:r.h};pageUpd()}catch(x){say('התמונה לא נטענה','אפשר לבחור קובץ JPG או PNG.')}};
-$('help').onclick=()=>show(el('h2',{},'איך זה עובד?'),...['כותבים טקסט בצד ימין ורואים אותו בכל הגופנים שמותקנים במחשב הזה. הגופנים והטקסטים לא נשלחים לשום מקום.','הכוכב מסמן מועדפים. "+ משפחה חדשה" מקבצת גופנים דומים תחת שם אחד, ו"+ למשפחה" ליד כל גופן מוסיף אותו למשפחה.','"על העמוד" מציג כותרות ופסקאות יחד, עם גופן אחר לכל אחת. חצים במקלדת מחליפים גופן, וגרירה מזיזה את הטקסט.','"הצעת משפחות" מקבצת לבד גופנים עם שמות דומים, ו"השוואה" מציגה עד 4 גופנים זה לצד זה.','כדי שהלקוח יראה את הגופנים על הכריכה שלו, טוענים תמונת רקע ב"על העמוד" לפני הכנת הלוח. לוגו וטלפון מגדירים ב"הפרטים שלי ללוח".','החץ המעוגל ליד כל הגדרה מחזיר אותה לברירת המחדל.','כדי לתת ללקוח לבחור: מסמנים גופנים בריבוע ולוחצים "הכנת לוח ללקוח". את התשובה שלו מדביקים ב"פענוח בחירת לקוח".'].map(t=>el('p',{},t)),el('div',{className:'end'},closeB()));
+$('help').onclick=()=>show(el('h2',{},'איך זה עובד?'),...['כותבים טקסט בצד ימין ורואים אותו בכל הגופנים שמותקנים במחשב הזה. הגופנים והטקסטים לא נשלחים לשום מקום.','הכוכב מסמן מועדפים. "+ משפחה חדשה" מקבצת גופנים דומים תחת שם אחד, ו"+ למשפחה" ליד כל גופן מוסיף אותו למשפחה.','"על העמוד" מציג כותרות ופסקאות יחד, עם גופן אחר לכל אחת. חצים במקלדת מחליפים גופן, וגרירה מזיזה את הטקסט.','"הצעת משפחות" מקבצת לבד גופנים לפי סוג האות או לפי החברה. התפריט "כל החברות" שמעל הרשימה מציג גופנים של חברה אחת בלבד.','להשוואה לוחצים "+ להשוואה" ליד עד 4 גופנים, ואז "השוואה" בפס השחור שלמטה. במסך ההשוואה החצים שמעל כל גופן מחליפים אותו בקודם או בבא, ו"החלפה" פותחת רשימה לבחירה.','כדי שהלקוח יראה את הגופנים על הכריכה שלו, טוענים תמונת רקע ב"על העמוד" לפני הכנת הלוח. לוגו וטלפון מגדירים ב"הפרטים שלי ללוח".','החץ המעוגל ליד כל הגדרה מחזיר אותה לברירת המחדל.','כדי לתת ללקוח לבחור: מסמנים גופנים בריבוע ולוחצים "הכנת לוח ללקוח". את התשובה שלו מדביקים ב"פענוח בחירת לקוח".'].map(t=>el('p',{},t)),el('div',{className:'end'},closeB()));
 $('txt').oninput=()=>{cur().t=$('txt').value;upd()};
 for(const k of KS)for(const i of[k,k+'N'])$(i).oninput=e=>{const v=parseFloat(e.target.value),r=$(k);if(v>=+r.min&&v<=+r.max){cur()[k]=v;upd()}};
 for(const k of KS)$(k+'N').onblur=()=>$(k+'N').value=cur()[k];
 $('fg').oninput=()=>{P.fg=$('fg').value;upd()};$('bg').oninput=()=>{P.bg=$('bg').value;upd()};
-let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(draw,150)};$('marks').onchange=()=>{P.marks=$('marks').value;save();draw()};$('heb').onchange=()=>{P.heb=$('heb').checked;save();draw()};
+let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(draw,150)};$('marks').onchange=()=>{P.marks=$('marks').value;save();draw()};$('vend').onchange=()=>{vendSel=$('vend').value;draw()};$('heb').onchange=()=>{P.heb=$('heb').checked;save();draw()};
 $('tall').onclick=()=>{const fn=()=>{P.sel=[...new Set([...P.sel,...shown.map(f=>f.name)])];save();sync();draw()};shown.length>40?ask('לסמן '+shown.length+' גופנים?','ללקוח נוח יותר לבחור מתוך 10–20.','סימון כולם',fn):fn()};
 $('tclr').onclick=()=>{P.sel=[];save();sync();draw()};
 $('tfam').onclick=()=>famDlg(null,P.sel);
